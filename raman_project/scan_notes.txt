@@ -1,0 +1,48 @@
+SCALE-SCAN NOTES: simulated spectra vs. contrastive matching network
+====================================================================
+(2026-11-30. Model: excellent_unoriented, 3554 RRUFF refs / 1310 minerals. Pipeline: pipeline.txt)
+
+QUARTZ SIM (from groupmate's Quartz.zip -> quartz_test/results/quartz_raman_spectrum.csv)
+  24 modes, all 48 +/- dielectric runs finished. Main peak 432 cm-1 (expt ~464, ~7% soft;
+  Si was ~3.6% soft). Soft mode at 162 cm-1 (expt ~206). 115 cm-1 pair is below the 76 cm-1 grid.
+
+FIRST RUN (scores_quartz_eu.npz, all 6 repeats)   ensemble quartz rank
+  x1.0   (peak 432)   548
+  x1.036 (peak 447)    17      (same scale as Si)
+  x1.075 (peak 464)     1      score 1.67; 5/6 repeats rank 1, repeat_0 rank 3
+  Runners-up at x1.075: Claudetite, Sodalite, Berlinite (AlPO4, quartz-isostructural).
+  CAVEAT: 1.075 was picked to put the peak on expt quartz -> uses the answer. Not a blind result.
+  Plot: all_models_quartz_spec10.png
+
+COARSE SCAN, repeat_2 only (scores_quartz_scan.npz)   quartz rank
+  x1.00 (432) 664 | x1.02 (440) 275 | x1.04 (449) 13 | x1.06 (458) 7 | x1.08 (466) 1 (2.35, next -1.78)
+  Plot: quartz_scan_repeat2.png
+  BLIND version = for each mineral take its best score over all scales, then rank:
+    Claudetite 2.362 (@1.06), Quartz 2.346 (@1.08), Finnemanite 0.96, everything else < 0.3
+    -> quartz 2nd, essentially tied for 1st, well clear of #3. (Done by eye from top-5 lists;
+       compute properly over all minerals.)
+
+TAKEAWAYS SO FAR
+  - Matching is dominated by main-peak position; DFT's frequency error alone takes quartz from rank 1 to ~550.
+  - Best score is low when misaligned (quartz rep2 x1.0 top = -1.13; Si x1.0 top = -0.42) and spikes when
+    aligned (quartz 2.35; Si 6.57). Scores are raw logits, not probabilities, not comparable across materials.
+  - High score != correct (Claudetite 2.36 at x1.06).
+
+NEXT EXPERIMENT: finer scan, 0.98-1.10 step 0.005, for Si, quartz, diamond
+  (on SCC; set R, NET, module load miniconda && conda activate raman)
+  scan() {  # usage: scan <name> <spectrum.csv>
+    mkdir -p $R/scan_$1 && cd $R/scan_$1
+    for s in $(seq 0.98 0.005 1.10); do
+      python $R/to_model_input.py $2 --model excellent_unoriented --scale $s --out ${1}_x${s}_input.csv
+    done
+    cd $NET && python $R/score.py --model excellent_unoriented $R/scan_$1/${1}_x*_input.csv -o scores_scan_$1.npz
+  }
+  scan quartz  $R/quartz_test/results/quartz_raman_spectrum.csv
+  scan si      $R/si_test/results/si_raman_spectrum.csv
+  scan diamond <diamond spectrum csv>        # TODO: get diamond VASP output from groupmate
+  --truth silicon / quartz / diamond (Diamond is in the library).
+
+  TODO: scan_summary.py  -> blind rank (max over scales, all minerals), per repeat + ensemble;
+        plot top score vs scale and true mineral's score vs scale.
+  Also worth: run the experimental Si controls through the same scan (should stay Si near x1.0);
+  simple baseline (cosine similarity + same scan) to see if the network adds anything.

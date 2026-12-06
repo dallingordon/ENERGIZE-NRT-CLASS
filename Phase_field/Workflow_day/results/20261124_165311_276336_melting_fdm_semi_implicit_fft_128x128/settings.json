@@ -1,0 +1,65 @@
+{
+  "SPATIAL_METHOD": "fdm",
+  "NX": 128,
+  "NY": 128,
+  "LENGTH_X": 128.0,
+  "LENGTH_Y": 128.0,
+  "TIME_INTEGRATOR": "semi_implicit_fft",
+  "SCENARIO": "melting",
+  "KAPPA": [
+    8.0,
+    8.0,
+    8.0,
+    8.0
+  ],
+  "MOBILITY": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "G_SOLIDIFICATION": [
+    -0.7,
+    -0.7,
+    -0.7,
+    0.0
+  ],
+  "G_MELTING": [
+    0.5,
+    0.5,
+    0.5,
+    -0.55
+  ],
+  "G_COARSENING": [
+    0.0,
+    0.0,
+    0.0,
+    2.0
+  ],
+  "W_OVERLAP": 2.0,
+  "FINAL_TIME": 14.0,
+  "DT": 0.02,
+  "AUTO_LIMIT_DT": true,
+  "ANIMATION_FRAMES": 32,
+  "VIDEO_FPS": 8,
+  "VIDEO_FORMAT": "auto",
+  "SAVE_ANIMATION": true,
+  "DIAGNOSTICS_EVERY": 10,
+  "RANDOM_SEED": 42,
+  "INITIAL_INTERFACE_WIDTH": 2.5,
+  "SAVE_MESH_PLOT": true,
+  "actual_dt": 0.02,
+  "nsteps": 700,
+  "dx": 1.0,
+  "dy": 1.0,
+  "number_of_grid_cells": 16384,
+  "interface_width_in_x_cells": 2.5,
+  "interface_width_in_y_cells": 2.5,
+  "G_USED": [
+    0.5,
+    0.5,
+    0.5,
+    -0.55
+  ],
+  "BOUNDARY_CONDITIONS": "periodic in x and y"
+}

@@ -1,0 +1,21 @@
+Scenario: melting
+Spatial method: FDM (5-point finite differences)
+Time integrator: semi_implicit_fft
+Grid: 128 x 128
+Total mesh cells: 16384
+Physical domain: 128 x 128
+dx, dy: 1, 1
+Time steps: 700; dt: 0.02; final time: 14.0
+Initial total energy: -5794.5814
+Final total energy: -9011.2
+Sampled intervals with energy increase: 0
+Maximum sum(phi)=1 error: 6.6613e-16
+Steps requiring bounds/simplex correction: 0
+Maximum affected pixel fraction per step: 0.0000%
+Maximum simplex-bound overshoot before projection: 0
+Simulation runtime (video not included): 1.44 seconds
+Animation: phase_field_evolution.gif
+NOTE: Projected corrections enforce nonnegative phase fractions.
+Even small corrections can occur when phases are absent locally.
+Large overshoots (>0.02) or increases in energy warrant reducing DT.
+All numerical units are arbitrary/dimensionless; periodic boundaries.

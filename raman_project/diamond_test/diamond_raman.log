@@ -1,0 +1,32 @@
+   TITEL  = PAW_PBE C 08Apr2002
+[run ] 01_relax  (10:55:45)
+[run ] 02_phonon  (10:55:53)
+   1 f  =   38.819416 THz   243.909584 2PiTHz 1294.876336 cm-1   160.544132 meV
+   2 f  =   38.819416 THz   243.909584 2PiTHz 1294.876336 cm-1   160.544132 meV
+   3 f  =   38.819416 THz   243.909584 2PiTHz 1294.876336 cm-1   160.544132 meV
+   4 f  =    0.000000 THz     0.000002 2PiTHz    0.000011 cm-1     0.000001 meV
+   5 f/i=    0.000001 THz     0.000003 2PiTHz    0.000017 cm-1     0.000002 meV
+   6 f/i=    0.000001 THz     0.000004 2PiTHz    0.000022 cm-1     0.000003 meV
+mode  freq (cm-1)  action
+   1      1294.88  -> mode_01_m / _p
+   2      1294.88  -> mode_02_m / _p
+   3      1294.88  -> mode_03_m / _p
+   4         0.00  skipped (acoustic / below 20.0 cm-1)
+   5        -0.00  skipped (acoustic / below 20.0 cm-1)
+   6        -0.00  skipped (acoustic / below 20.0 cm-1)
+
+6 displaced structures written to 03_raman/
+[run ] 03_raman/mode_01_m  (10:56:02)
+[run ] 03_raman/mode_01_p  (10:57:14)
+[run ] 03_raman/mode_02_m  (10:58:25)
+[run ] 03_raman/mode_02_p  (10:58:54)
+[run ] 03_raman/mode_03_m  (10:59:24)
+[run ] 03_raman/mode_03_p  (11:00:36)
+mode       freq     activity   I_rel
+   1    1294.88        79.18   1.000
+   2    1294.88        79.11   0.999
+   3    1294.88        79.18   1.000
+
+wrote diamond_raman_modes.csv and diamond_raman_spectrum.csv (0.0-1600.0 cm-1, Lorentzian FWHM 6.0 cm-1, laser 532.0 nm, T 300.0 K)
+wrote diamond_raman.png
+done Fri Nov 20 11:01:55 EST 2026

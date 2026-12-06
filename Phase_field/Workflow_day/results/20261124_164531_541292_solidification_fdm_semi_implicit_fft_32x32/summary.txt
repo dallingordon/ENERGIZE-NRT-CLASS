@@ -1,0 +1,21 @@
+Scenario: solidification
+Spatial method: FDM (5-point finite differences)
+Time integrator: semi_implicit_fft
+Grid: 32 x 32
+Total mesh cells: 1024
+Physical domain: 128 x 128
+dx, dy: 4, 4
+Time steps: 700; dt: 0.02; final time: 14.0
+Initial total energy: -1316.0144
+Final total energy: -10934.543
+Sampled intervals with energy increase: 0
+Maximum sum(phi)=1 error: 2.2204e-16
+Steps requiring bounds/simplex correction: 700
+Maximum affected pixel fraction per step: 100.0000%
+Maximum simplex-bound overshoot before projection: 0.0085007
+Simulation runtime (video not included): 0.29 seconds
+Animation: phase_field_evolution.gif
+NOTE: Projected corrections enforce nonnegative phase fractions.
+Even small corrections can occur when phases are absent locally.
+Large overshoots (>0.02) or increases in energy warrant reducing DT.
+All numerical units are arbitrary/dimensionless; periodic boundaries.

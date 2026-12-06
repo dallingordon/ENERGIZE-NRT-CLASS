@@ -31,8 +31,9 @@ SPATIAL_METHOD = "fdm"
 #   NX = NY = 256     fine (more computation / stricter explicit timestep)
 # You can also try NX=160, NY=96 for a rectangular grid.
 NX = 32
-NY = 32
-
+NY = 32 #og was 32 This is the fidelity of it.  grid shape.  
+NX = 128
+NY = 128
 # KEEP THE DOMAIN LENGTHS FIXED WHEN COMPARING GRID RESOLUTIONS.
 # The script calculates DX = LENGTH_X/NX and DY = LENGTH_Y/NY for you.
 LENGTH_X = 128.0
@@ -47,7 +48,7 @@ TIME_INTEGRATOR = "semi_implicit_fft"
 
 # Initial microstructure: "solidification", "melting", or "coarsening".
 SCENARIO = "solidification"
-
+SCENARIO = "melting"
 # Phase order: solid alpha, solid beta, solid gamma, liquid.
 # KAPPA[i] is the interface-gradient coefficient for phase i.
 KAPPA = [8.0, 8.0, 8.0, 8.0]
@@ -377,7 +378,9 @@ def plot_animation(frames, frame_times, records, outdir):
 
     image = ax_map.imshow(draw_rgb(frames[0]), origin="lower", interpolation="nearest",
                           extent=[0, LENGTH_X, 0, LENGTH_Y], vmin=0, vmax=1)
-    cross_y_index = int(round(0.29 * (NY-1)))
+    
+    #cross_y_index = int(round(0.29 * (NY-1)))
+    cross_y_index = int(round(0.49 * (NY-1))) #worked.  moves the dotted line and the corresponding graph on top right. 
     cross_y = (cross_y_index + .5) * (LENGTH_Y/NY)
     ax_map.axhline(cross_y, color="black", linewidth=1.3, linestyle="--", alpha=0.8)
     ax_map.set_title("2D phase morphology")

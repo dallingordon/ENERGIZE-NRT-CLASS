@@ -1,0 +1,200 @@
+   TITEL  = PAW_PBE Si 05Jan2001
+   TITEL  = PAW_PBE O 08Apr2002
+[run ] 01_relax  (09:15:04)
+[warn] relax did not report 'reached required accuracy'
+[run ] 02_phonon  (11:12:31)
+  18 f  =   10.545750 THz    66.260900 2PiTHz  351.768346 cm-1    43.613697 meV
+  19 f  =   10.208227 THz    64.140182 2PiTHz  340.509800 cm-1    42.217816 meV
+  20 f  =    7.395730 THz    46.468744 2PiTHz  246.695007 cm-1    30.586269 meV
+  21 f  =    7.395730 THz    46.468744 2PiTHz  246.695006 cm-1    30.586269 meV
+  22 f  =    4.856319 THz    30.513151 2PiTHz  161.989358 cm-1    20.084112 meV
+  23 f  =    3.456207 THz    21.715989 2PiTHz  115.286658 cm-1    14.293717 meV
+  24 f  =    3.456207 THz    21.715989 2PiTHz  115.286658 cm-1    14.293717 meV
+  25 f/i=    0.000553 THz     0.003474 2PiTHz    0.018441 cm-1     0.002286 meV
+  26 f/i=    0.001084 THz     0.006809 2PiTHz    0.036147 cm-1     0.004482 meV
+  27 f/i=    0.001084 THz     0.006809 2PiTHz    0.036147 cm-1     0.004482 meV
+mode  freq (cm-1)  action
+   1      1136.65  -> mode_01_m / _p
+   2      1136.65  -> mode_02_m / _p
+   3      1056.97  -> mode_03_m / _p
+   4      1045.79  -> mode_04_m / _p
+   5      1039.98  -> mode_05_m / _p
+   6      1039.98  -> mode_06_m / _p
+   7       758.42  -> mode_07_m / _p
+   8       758.42  -> mode_08_m / _p
+   9       749.33  -> mode_09_m / _p
+  10       662.04  -> mode_10_m / _p
+  11       662.04  -> mode_11_m / _p
+  12       454.87  -> mode_12_m / _p
+  13       431.66  -> mode_13_m / _p
+  14       416.63  -> mode_14_m / _p
+  15       416.63  -> mode_15_m / _p
+  16       374.53  -> mode_16_m / _p
+  17       374.53  -> mode_17_m / _p
+  18       351.77  -> mode_18_m / _p
+  19       340.51  -> mode_19_m / _p
+  20       246.70  -> mode_20_m / _p
+  21       246.70  -> mode_21_m / _p
+  22       161.99  -> mode_22_m / _p
+  23       115.29  -> mode_23_m / _p
+  24       115.29  -> mode_24_m / _p
+  25        -0.02  skipped (acoustic / below 20.0 cm-1)
+  26        -0.04  skipped (acoustic / below 20.0 cm-1)
+  27        -0.04  skipped (acoustic / below 20.0 cm-1)
+
+48 displaced structures written to 03_raman/
+[run ] 03_raman/mode_01_m  (12:32:16)
+[run ] 03_raman/mode_01_p  (13:22:02)
+[run ] 03_raman/mode_02_m  (14:10:47)
+[run ] 03_raman/mode_02_p  (15:21:18)
+[run ] 03_raman/mode_03_m  (16:31:44)
+[run ] 03_raman/mode_03_p  (17:01:33)
+[run ] 03_raman/mode_04_m  (17:31:07)
+[run ] 03_raman/mode_04_p  (18:09:57)
+[run ] 03_raman/mode_05_m  (18:48:15)
+[run ] 03_raman/mode_05_p  (19:58:56)
+[run ] 03_raman/mode_06_m  (21:09:49)
+   TITEL  = PAW_PBE Si 05Jan2001
+   TITEL  = PAW_PBE O 08Apr2002
+[skip] 01_relax already done
+[warn] relax did not report 'reached required accuracy'
+[skip] 02_phonon already done
+  18 f  =   10.545750 THz    66.260900 2PiTHz  351.768346 cm-1    43.613697 meV
+  19 f  =   10.208227 THz    64.140182 2PiTHz  340.509800 cm-1    42.217816 meV
+  20 f  =    7.395730 THz    46.468744 2PiTHz  246.695007 cm-1    30.586269 meV
+  21 f  =    7.395730 THz    46.468744 2PiTHz  246.695006 cm-1    30.586269 meV
+  22 f  =    4.856319 THz    30.513151 2PiTHz  161.989358 cm-1    20.084112 meV
+  23 f  =    3.456207 THz    21.715989 2PiTHz  115.286658 cm-1    14.293717 meV
+  24 f  =    3.456207 THz    21.715989 2PiTHz  115.286658 cm-1    14.293717 meV
+  25 f/i=    0.000553 THz     0.003474 2PiTHz    0.018441 cm-1     0.002286 meV
+  26 f/i=    0.001084 THz     0.006809 2PiTHz    0.036147 cm-1     0.004482 meV
+  27 f/i=    0.001084 THz     0.006809 2PiTHz    0.036147 cm-1     0.004482 meV
+[skip] 03_raman/mode_01_m already done
+[skip] 03_raman/mode_01_p already done
+[skip] 03_raman/mode_02_m already done
+[skip] 03_raman/mode_02_p already done
+[skip] 03_raman/mode_03_m already done
+[skip] 03_raman/mode_03_p already done
+[skip] 03_raman/mode_04_m already done
+[skip] 03_raman/mode_04_p already done
+[skip] 03_raman/mode_05_m already done
+[skip] 03_raman/mode_05_p already done
+[run ] 03_raman/mode_06_m  (21:50:20)
+[run ] 03_raman/mode_06_p  (22:17:00)
+[run ] 03_raman/mode_07_m  (22:44:11)
+[run ] 03_raman/mode_07_p  (23:23:07)
+[run ] 03_raman/mode_08_m  (00:00:50)
+[run ] 03_raman/mode_08_p  (00:27:22)
+[run ] 03_raman/mode_09_m  (00:53:56)
+[run ] 03_raman/mode_09_p  (01:14:01)
+[run ] 03_raman/mode_10_m  (01:33:51)
+[run ] 03_raman/mode_10_p  (02:11:18)
+[run ] 03_raman/mode_11_m  (02:48:51)
+[run ] 03_raman/mode_11_p  (03:15:01)
+[run ] 03_raman/mode_12_m  (03:40:19)
+[run ] 03_raman/mode_12_p  (04:01:17)
+[run ] 03_raman/mode_13_m  (04:22:32)
+[run ] 03_raman/mode_13_p  (04:38:48)
+[run ] 03_raman/mode_14_m  (04:55:16)
+[run ] 03_raman/mode_14_p  (05:34:12)
+[run ] 03_raman/mode_15_m  (06:12:01)
+[run ] 03_raman/mode_15_p  (06:38:29)
+[run ] 03_raman/mode_16_m  (07:04:46)
+[run ] 03_raman/mode_16_p  (07:31:28)
+[run ] 03_raman/mode_17_m  (07:58:21)
+[run ] 03_raman/mode_17_p  (08:34:08)
+[run ] 03_raman/mode_18_m  (09:08:58)
+[run ] 03_raman/mode_18_p  (09:28:54)
+[run ] 03_raman/mode_19_m  (09:48:22)
+   TITEL  = PAW_PBE Si 05Jan2001
+   TITEL  = PAW_PBE O 08Apr2002
+[skip] 01_relax already done
+[warn] relax did not report 'reached required accuracy'
+[skip] 02_phonon already done
+  18 f  =   10.545750 THz    66.260900 2PiTHz  351.768346 cm-1    43.613697 meV
+  19 f  =   10.208227 THz    64.140182 2PiTHz  340.509800 cm-1    42.217816 meV
+  20 f  =    7.395730 THz    46.468744 2PiTHz  246.695007 cm-1    30.586269 meV
+  21 f  =    7.395730 THz    46.468744 2PiTHz  246.695006 cm-1    30.586269 meV
+  22 f  =    4.856319 THz    30.513151 2PiTHz  161.989358 cm-1    20.084112 meV
+  23 f  =    3.456207 THz    21.715989 2PiTHz  115.286658 cm-1    14.293717 meV
+  24 f  =    3.456207 THz    21.715989 2PiTHz  115.286658 cm-1    14.293717 meV
+  25 f/i=    0.000553 THz     0.003474 2PiTHz    0.018441 cm-1     0.002286 meV
+  26 f/i=    0.001084 THz     0.006809 2PiTHz    0.036147 cm-1     0.004482 meV
+  27 f/i=    0.001084 THz     0.006809 2PiTHz    0.036147 cm-1     0.004482 meV
+[skip] 03_raman/mode_01_m already done
+[skip] 03_raman/mode_01_p already done
+[skip] 03_raman/mode_02_m already done
+[skip] 03_raman/mode_02_p already done
+[skip] 03_raman/mode_03_m already done
+[skip] 03_raman/mode_03_p already done
+[skip] 03_raman/mode_04_m already done
+[skip] 03_raman/mode_04_p already done
+[skip] 03_raman/mode_05_m already done
+[skip] 03_raman/mode_05_p already done
+[skip] 03_raman/mode_06_m already done
+[skip] 03_raman/mode_06_p already done
+[skip] 03_raman/mode_07_m already done
+[skip] 03_raman/mode_07_p already done
+[skip] 03_raman/mode_08_m already done
+[skip] 03_raman/mode_08_p already done
+[skip] 03_raman/mode_09_m already done
+[skip] 03_raman/mode_09_p already done
+[skip] 03_raman/mode_10_m already done
+[skip] 03_raman/mode_10_p already done
+[skip] 03_raman/mode_11_m already done
+[skip] 03_raman/mode_11_p already done
+[skip] 03_raman/mode_12_m already done
+[skip] 03_raman/mode_12_p already done
+[skip] 03_raman/mode_13_m already done
+[skip] 03_raman/mode_13_p already done
+[skip] 03_raman/mode_14_m already done
+[skip] 03_raman/mode_14_p already done
+[skip] 03_raman/mode_15_m already done
+[skip] 03_raman/mode_15_p already done
+[skip] 03_raman/mode_16_m already done
+[skip] 03_raman/mode_16_p already done
+[skip] 03_raman/mode_17_m already done
+[skip] 03_raman/mode_17_p already done
+[skip] 03_raman/mode_18_m already done
+[skip] 03_raman/mode_18_p already done
+[run ] 03_raman/mode_19_m  (09:53:32)
+[run ] 03_raman/mode_19_p  (10:23:36)
+[run ] 03_raman/mode_20_m  (10:53:30)
+[run ] 03_raman/mode_20_p  (11:43:35)
+[run ] 03_raman/mode_21_m  (12:33:45)
+[run ] 03_raman/mode_21_p  (13:45:54)
+[run ] 03_raman/mode_22_m  (14:56:36)
+[run ] 03_raman/mode_22_p  (15:26:25)
+[run ] 03_raman/mode_23_m  (15:57:01)
+[run ] 03_raman/mode_23_p  (16:47:17)
+[run ] 03_raman/mode_24_m  (17:36:25)
+[run ] 03_raman/mode_24_p  (18:54:13)
+mode       freq     activity   I_rel
+   1    1136.65        1.736   0.017
+   2    1136.65        1.735   0.017
+   3    1056.97       0.6428   0.007
+   4    1045.79            0   0.000
+   5    1039.98       0.8445   0.009
+   6    1039.98       0.8445   0.009
+   7     758.42        1.134   0.019
+   8     758.42        1.134   0.019
+   9     749.33     2.78e-07   0.000
+  10     662.04       0.5201   0.010
+  11     662.04       0.5201   0.010
+  12     454.87            0   0.000
+  13     431.66         29.1   1.000
+  14     416.63        0.304   0.011
+  15     416.63       0.3035   0.011
+  16     374.53       0.2601   0.011
+  17     374.53       0.2601   0.011
+  18     351.77    2.857e-07   0.000
+  19     340.51       0.7941   0.038
+  20     246.70        0.148   0.012
+  21     246.70       0.1476   0.012
+  22     161.99        5.073   0.797
+  23     115.29       0.3388   0.096
+  24     115.29        0.339   0.096
+
+wrote quartz_raman_modes.csv and quartz_raman_spectrum.csv (0.0-1600.0 cm-1, Lorentzian FWHM 6.0 cm-1, laser 532.0 nm, T 300.0 K)
+wrote quartz_raman.png
+done Wed Nov 25 20:16:07 EST 2026
