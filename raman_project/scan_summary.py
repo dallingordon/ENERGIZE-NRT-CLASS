@@ -89,6 +89,10 @@ def main():
                 for k, j in enumerate(om[:a.topk], 1):
                     print("      %d. %-30s %.3f @x%.3f%s" % (k, label_name[classes[j]], best_min[j],
                           scales[per_min[:, j].argmax()], "  <-- truth" if j == tpos else ""))
+                print("    top-%d reference spectra (blind, ensemble, max over scales):" % a.topk)
+                for k, j in enumerate(orf[:a.topk], 1):
+                    print("      %d. %-22s %-60s %.3f @x%.3f%s" % (k, label_name[tr_label[j]], tr_file[j][:60],
+                          best_ref[j], scales[sc[:, j].argmax()], "  <-- truth" if tr_label[j] == truth else ""))
         print("    truth rank at each single scale (ensemble, by mineral):")
         ranks = [int(np.where(np.argsort(-ens_min[i]) == tpos)[0][0]) + 1 for i in range(len(scales))]
         print("      " + "  ".join("x%.3f:%d" % (s, r) for s, r in zip(scales, ranks)))
