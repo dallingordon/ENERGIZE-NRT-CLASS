@@ -85,11 +85,35 @@ Stages 2–3 run on BU's SCC (`module load miniconda && conda activate raman`) a
 and cache under `/projectnb/me500jc/students/dgordon/raman_matching/`. Large outputs (the reference
 cache and `scan_net/` score files) live there, not in this folder.
 
-## Key findings so far
+## Key findings
 
 - Matching is dominated by **main-peak position**. PBE frequencies run soft (Si ~3.6%, quartz ~7%),
   and that error alone moves the true mineral from rank 1 to rank ~550 (quartz).
-- With frequencies scaled to correct the softening, simulated Si and quartz are identified correctly.
+- After a blind frequency-scale sweep (each mineral keeps its best score over ×1.000–1.100), simulated
+  Si, diamond and quartz each come back as rank 1 of 1310 minerals.
 - Scores are raw similarity logits: not probabilities and not comparable across materials.
 - When the input is off-distribution, the 6 repeats disagree; that disagreement may be a useful
   "don't trust this match" signal.
+
+## Figures
+
+**1. DFT simulation.** Raman spectrum of α-quartz computed from the crystal structure alone (VASP, PBE).
+Dotted lines mark the Raman-active phonon modes.
+
+![Simulated quartz Raman spectrum](figures/1_dft_quartz_spectrum.png)
+
+**2. The frequency problem.** Simulated Si as computed (bottom) peaks ~18 cm⁻¹ low, and the network ranks
+Diamond above Silicon. Scaling the frequencies by ×1.036 to correct PBE softening (top) makes Silicon
+the clear #1 match.
+
+![Simulated Si, scaled vs unscaled, top-5 matches](figures/2_si_scaled_vs_unscaled.png)
+
+**3. Blind scale sweep.** Each simulated spectrum (blue) at the scale where it matched best, over the
+best-matching RRUFF spectrum (orange). All three materials are identified at rank 1 of 1310 minerals.
+
+![Blind sweep: Si, diamond, quartz](figures/3_blind_sweep_si_diamond_quartz.png)
+
+**4. Quartz matches.** At ×1.075, all top-10 RRUFF reference spectra returned by the 6-model ensemble
+are quartz.
+
+![Quartz top-10 matches](figures/4_quartz_top10_matches.png)
