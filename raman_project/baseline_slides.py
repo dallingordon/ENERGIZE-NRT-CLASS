@@ -3,7 +3,9 @@
 
 One 16:9 PNG per simulated material:
     simulated spectrum on top -> top-5 RRUFF reference spectra by cosine similarity
-    -> "..." -> the first reference of the true mineral and the rank where it landed.
+    -> "..." -> the true mineral and the rank where it landed.
+Default --level mineral: each mineral is ranked by its best-matching reference spectrum (top 5 =
+5 different minerals). --level reference ranks individual spectra instead.
 If the true mineral is already in the top 5 (diamond), the ellipsis row is skipped.
 
 Reuses naive_match.py (same folder) for the references, interpolation and normalization, so the
@@ -39,6 +41,8 @@ def main():
     ap.add_argument("--repo", default=nm.DEFAULT_REPO)
     ap.add_argument("--scale", type=float, default=1.0, help="single frequency scale (baseline = 1.0)")
     ap.add_argument("--topk", type=int, default=5)
+    ap.add_argument("--level", choices=["mineral", "reference"], default="mineral",
+                    help="rank minerals (each by its best reference spectrum) or individual reference spectra")
     ap.add_argument("--outdir", default=os.path.join(HERE, "slides_baseline"))
     a = ap.parse_args()
 
@@ -89,29 +93,33 @@ def main():
                 if truth[j]:
                     min_rank = len(seen)
                     break
-        j_truth = order[ref_rank - 1]
+        if a.level == "mineral":                                 # best reference per mineral, in rank order
+            seen_m, use = set(), []
+            for j in order:
+                if mineral[j] not in seen_m:
+                    seen_m.add(mineral[j])
+                    use.append(j)
+            use, show_rank, n_tot, unit = np.array(use), min_rank, n_min, "minerals"
+        else:
+            use, show_rank, n_tot, unit = order, ref_rank, n_ref, "spectra"
+        j_truth = use[show_rank - 1]
         print("%-8s x%g: first %s at reference rank %d / %d (mineral rank %d / %d), cos %.3f; top-1 %s %.3f"
               % (name, a.scale, mineral[j_truth], ref_rank, n_ref, min_rank, n_min, cos[j_truth],
                  mineral[order[0]], cos[order[0]]))
         summary.append((name, ref_rank, min_rank, cos[j_truth], mineral[order[0]], cos[order[0]]))
 
         # rows: sim, top-k, [ellipsis, truth]
-        rows = [("sim", None)] + [("ref", (k + 1, order[k])) for k in range(a.topk)]
-        if ref_rank > a.topk:
-            rows += [("gap", None), ("ref", (ref_rank, j_truth))]
+        rows = [("sim", None)] + [("ref", (k + 1, use[k])) for k in range(a.topk)]
+        if show_rank > a.topk:
+            rows += [("gap", None), ("ref", (show_rank, j_truth))]
         hr = [0.45 if r[0] == "gap" else 1.0 for r in rows]
         fig = plt.figure(figsize=(13.333, 7.5), dpi=200)
         gs = fig.add_gridspec(len(rows), 1, height_ratios=hr, left=0.25, right=0.97,
                               top=0.86, bottom=0.10, hspace=0.18)
-        title = "Cosine baseline: simulated %s vs. %d RRUFF spectra" % (PRETTY.get(name, name), n_ref)
+        title = "Cosine baseline: simulated %s vs. %d RRUFF %s" % (PRETTY.get(name, name), n_tot, unit)
         fig.text(0.03, 0.945, title, fontsize=22, weight="bold", va="center")
-        if ref_rank <= a.topk:
-            sub = "No frequency scaling. All top %d matches are %s (first at rank %d)." % (
-                a.topk, PRETTY.get(name, name), ref_rank) if all(truth[order[:a.topk]]) else \
-                "No frequency scaling. First %s reference at rank %d." % (PRETTY.get(name, name), ref_rank)
-        else:
-            sub = "No frequency scaling. First %s reference lands at rank %d of %d." % (
-                PRETTY.get(name, name), ref_rank, n_ref)
+        sub = "No frequency scaling. %s lands at rank %d of %d %s." % (
+            PRETTY.get(name, name), show_rank, n_tot, unit)
         fig.text(0.03, 0.895, sub, fontsize=14, color=MUTED, va="center")
 
         axes = []
@@ -129,7 +137,7 @@ def main():
                 ax.text(0.5, 0.5, "⋮", transform=ax.transAxes, ha="center", va="center",
                         fontsize=26, color=MUTED)
                 fig.text(0.03, ax.get_position().y0 + ax.get_position().height / 2,
-                         "ranks %d–%d" % (a.topk + 1, ref_rank - 1), fontsize=12, color=MUTED,
+                         "ranks %d–%d" % (a.topk + 1, show_rank - 1), fontsize=12, color=MUTED,
                          va="center")
                 continue
             ymid = ax.get_position().y0 + ax.get_position().height / 2
